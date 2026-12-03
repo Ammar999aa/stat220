@@ -1,5 +1,5 @@
-BIGPICTURE({ title: 'The big picture: how Chapters 5–9 fit together', summary: 'Why we study convergence, estimators, plug-in, the bootstrap and the MLE, and the few ideas that repeat across all of them.', blocks: [
-R`Chapters 5–9 all answer **one question**:
+BIGPICTURE({ title: 'The big picture: how Chapters 5–10 fit together', summary: 'Why we study convergence, estimators, plug-in, the bootstrap, the MLE and hypothesis tests, and the few ideas that repeat across all of them.', blocks: [
+R`Chapters 5–9 all answer **one question** (and Chapter 10 asks a yes/no version of it):
 
 <blockquote class="bp-question">You have data $X_1,\dots,X_n$ from an unknown distribution $F$. You want a number $\theta = T(F)$ that describes $F$ (a mean, a median, a rate, a correlation…). <b>How do you estimate $\theta$, and how wrong might your estimate be?</b></blockquote>
 
@@ -14,8 +14,10 @@ R`<div class="bp-map">
 <div class="bp-row">
 <a class="bp-node ch7" href="#/learn/7.1"><span class="bp-tag">Chapter 7 · plug-in</span><b>No model assumed.</b><span class="bp-sub">Replace $F$ by the empirical CDF $\hat F_n$ and compute $T(\hat F_n)$.</span></a>
 <a class="bp-node ch8" href="#/learn/8.1"><span class="bp-tag">Chapter 8 · bootstrap</span><b>No model, no se formula.</b><span class="bp-sub">Resample from $\hat F_n$ to simulate the spread of $\hat\theta$.</span></a>
-<a class="bp-node ch9" href="#/learn/9.1"><span class="bp-tag">Chapter 9 · parametric</span><b>Assume a family $f(x;\theta)$.</b><span class="bp-sub">Method of moments, then the MLE. Fisher information gives the se.</span></a>
+<a class="bp-node ch9" href="#/learn/9.1"><span class="bp-tag">Chapter 9 · parametric</span><b>Assume a family $f(x;\theta)$.</b><span class="bp-sub">Method of moments, then the MLE. Fisher information gives the se; Cramér–Rao says no unbiased estimator beats it.</span></a>
 </div>
+<div class="bp-arrow">↓ turn an estimate and its se into a decision</div>
+<a class="bp-node ch10" href="#/learn/10.1"><span class="bp-tag">Chapter 10 · hypothesis testing</span><b>Is $\theta = \theta_0$ plausible?</b><span class="bp-sub">Wald test $W = (\hat\theta-\theta_0)/\widehat{\operatorname{se}}$, likelihood ratio test, p-values, size and power.</span></a>
 </div>`,
 
 NOTE('Chapter 5 is the toolkit', R`On its own it looks like abstract probability. It's there because every later chapter needs it:
@@ -29,8 +31,9 @@ NOTE('Chapters 7, 8 and 9 are ways to build estimators', R`Each one is then grad
 <ul>
 <li><b>Chapter 7 (no model assumed):</b> estimate $F$ by the <a href="#/learn/7.1">empirical CDF</a> $\hat F_n$, then compute $T(\hat F_n)$.</li>
 <li><b>Chapter 8 (no model, and no formula for the se):</b> reuse Chapter 7's idea. <a href="#/learn/8.1">Resample from $\hat F_n$</a> to simulate how $\hat\theta$ varies, and build <a href="#/learn/8.2">bootstrap intervals</a>.</li>
-<li><b>Chapter 9 (model assumed):</b> assume a family $f(x;\theta)$. <a href="#/learn/9.1">Match moments</a> (MoM) or <a href="#/learn/9.2">maximize the likelihood</a> (MLE). <a href="#/learn/9.3">Fisher information</a> then gives the se directly.</li>
+<li><b>Chapter 9 (model assumed):</b> assume a family $f(x;\theta)$. <a href="#/learn/9.1">Match moments</a> (MoM) or <a href="#/learn/9.2">maximize the likelihood</a> (MLE). <a href="#/learn/9.3">Fisher information</a> then gives the se directly, and the <a href="#/learn/9.6">Cramér–Rao bound</a> shows it is (asymptotically) the best possible.</li>
 </ul>`),
+NOTE('Chapter 10 reuses everything to make decisions', R`A test asks: **is the estimate far from $\theta_0$, measured in standard errors?** The <a href="#/learn/10.2">Wald test</a> is literally the confidence interval turned around: reject $H_0:\theta = \theta_0$ exactly when $\theta_0$ is outside $\hat\theta\pm z_{\alpha/2}\widehat{\operatorname{se}}$. The <a href="#/learn/10.6">likelihood ratio test</a> compares the maximized likelihood with and without $H_0$, so it is Chapter 9's MLE computed twice. The <a href="#/learn/10.5">permutation test</a> is the nonparametric cousin, in the spirit of the bootstrap. Size and power (<a href="#/learn/10.1">10.1</a>) are computed with the same distribution facts as Chapters 2–5.`),
 
 H('Five ideas that run through all of it'),
 THM('1 · Almost every estimator is an average, or a smooth function of averages', R`That's why the same two theorems keep coming back.
@@ -81,12 +84,16 @@ So if a problem has a $\theta$-dependent support, expect the usual results to br
 H('Parametric vs nonparametric'),
 R`Assuming a model (Chapter 9) buys you **efficiency**: under the usual regularity conditions the MLE has the smallest possible asymptotic variance, $1/I_n(\theta)$. The risk is that the model is wrong. Chapters 7–8 make **no model assumption** and work for any $F$, but they can give wider intervals. The MoM-vs-MLE comparison by MSE on the 2025 midterm (Ex 3) tests exactly this kind of comparison inside one model.`,
 
-H('How the 2025 Midterm 2 maps onto this'),
+H('How the Midterm 2 papers map onto this'),
 R`<div class="bp-scroll"><table>
 <tr><th>Exercise</th><th>What it is in big-picture terms</th></tr>
 <tr><td>Ex 1 · copula / empirical CDF (30)</td><td>Chapter 7 plug-in</td></tr>
 <tr><td>Ex 2 · Exp-rate MLE + Fisher info + delta (30)</td><td>Chapter 9 estimate, with the Chapter 5 tool for the se</td></tr>
 <tr><td>Ex 3 · MoM vs MLE (40)</td><td>Chapter 9 estimators, graded with Chapter 6's MSE</td></tr>
+<tr><td colspan="2"><b>2026 Midterm 2</b></td></tr>
+<tr><td>Ex 1 · Poisson: LLN, CLT, delta method for $e^{-\bar X}$, convergence counterexample (40)</td><td>Chapter 5 tools on a Chapter 7 plug-in estimate</td></tr>
+<tr><td>Ex 2 · empirical CDF at a point + its bootstrap (30)</td><td>Chapters 7 and 8, with the LLN and CMT for consistency</td></tr>
+<tr><td>Ex 3 · Beta(θ,1): MoM, MLE, exact bias and MSE (30)</td><td>Chapter 9 estimators graded with Chapter 6 (and compared with the Cramér–Rao bound on page 9.6)</td></tr>
 </table></div>`,
 
 NOTE('For any new problem, ask three questions', R`<ol>

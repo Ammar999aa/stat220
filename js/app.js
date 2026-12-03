@@ -2,8 +2,8 @@
 window.App = (function () {
   const C = window.CONTENT;
   const main = document.getElementById('main');
-  const EXAM_DATE = new Date(2026, 10, 25, 8, 30); // Midterm 2: Wed Nov 25, 2026 08:30 (local time)
-  const CH_TITLES = { 1: 'Probability', 2: 'Random Variables', 3: 'Expectation', 4: 'Inequalities', 5: 'Convergence', 6: 'Models & Estimation', 7: 'Empirical CDF & Functionals', 8: 'The Bootstrap', 9: 'Parametric Inference' };
+  const EXAM_DATE = new Date(2026, 11, 13, 16, 0); // Final: Sun Dec 13, 2026 16:00 (local time)
+  const CH_TITLES = { 1: 'Probability', 2: 'Random Variables', 3: 'Expectation', 4: 'Inequalities', 5: 'Convergence', 6: 'Models & Estimation', 7: 'Empirical CDF & Functionals', 8: 'The Bootstrap', 9: 'Parametric Inference', 10: 'Hypothesis Testing' };
   let cleanup = [];
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -46,7 +46,7 @@ window.App = (function () {
     const ms = EXAM_DATE - Date.now();
     const days = Math.floor(ms / 864e5), hrs = Math.floor((ms % 864e5) / 36e5);
     const countdown = ms > 0
-      ? '<div class="count"><b>' + days + '</b> days <b>' + hrs + '</b> h</div><div class="muted">until Midterm 2 · Wed Nov 25, 08:30</div>'
+      ? '<div class="count"><b>' + days + '</b> days <b>' + hrs + '</b> h</div><div class="muted">until the final · Sun Dec 13, 16:00</div>'
       : '<div class="count"><b>Exam day!</b></div><div class="muted">Good luck — trust your cheat sheet.</div>';
 
     // Next up: first plan topic below 60% mastery
@@ -71,7 +71,7 @@ window.App = (function () {
     }).join('') : '';
 
     return '<div class="page wide">' +
-      '<div class="hero"><div><h1>Hi ' + esc(s.name) + ' 👋</h1><p class="lead">Everything you need for STAT 220 Midterm 2: Chapters 5–9 (convergence, estimation, the empirical CDF and plug-in, the bootstrap, the method of moments, maximum likelihood) and Homeworks 7–9. Chapters 1–4 stay here for review: the instructor reuses them inside new questions.</p></div>' +
+      '<div class="hero"><div><h1>Hi ' + esc(s.name) + ' 👋</h1><p class="lead">Everything you need for the STAT 220 final (cumulative): Chapters 1–10 and Homeworks 1–11. New since Midterm 2: the rest of Chapter 9 (Cramér–Rao, sufficiency, efficiency) and Chapter 10, hypothesis testing.</p></div>' +
       '<div class="card count-card">' + countdown + '</div></div>' +
       '<div class="grid3">' +
       '<div class="card stat"><div class="stat-k">Level ' + lv.n + '</div><div class="stat-v">' + esc(lv.name) + '</div>' + bar(lv.progress, 'xp') +
@@ -114,7 +114,7 @@ window.App = (function () {
     if (C.prereqs) h += '<a class="card tech-card map-card" href="#/map"><b>🗺️ Lesson map</b><div class="muted small">See which lessons rely on which, so you know what to review first.</div></a>';
     if (C.bigpicture) h += '<a class="card tech-card map-card" href="#/bigpicture"><b>🧭 ' + esc(C.bigpicture.title) + '</b><div class="muted small">' + esc(C.bigpicture.summary || '') + '</div></a>';
     if (C.technique) h +='<a class="card tech-card" href="#/technique"><b>✍️ ' + esc(C.technique.title) + '</b><div class="muted small">' + esc(C.technique.summary || '') + '</div></a>';
-    Object.keys(chapters).sort().forEach((ch) => {
+    Object.keys(chapters).sort((a, b) => a - b).forEach((ch) => {
       h += '<h2>Chapter ' + ch + ' · ' + CH_TITLES[ch] + '</h2><div class="topic-grid">';
       chapters[ch].forEach((t) => {
         const m = Store.mastery(t.id);
@@ -177,7 +177,7 @@ window.App = (function () {
     window.__mapAnc = anc;
     return '<div class="page wide"><div class="crumbs"><a href="#/learn">Learn</a></div><h1>Lesson map</h1>' +
       '<p class="lead">Which lessons rely on which. Foundations are at the bottom; a line going down from a lesson points to a lesson it directly uses. Hover a lesson to light up everything it builds on (and everything that builds on it). Click to open it. The thin green line under each name is your mastery.</p>' +
-      '<div class="map-key"><span class="ch1">Ch 1 · Probability</span><span class="ch2">Ch 2 · Random variables</span><span class="ch3">Ch 3 · Expectation</span><span class="ch4">Ch 4 · Inequalities</span><span class="ch5">Ch 5 · Convergence</span><span class="ch6">Ch 6 · Estimation</span><span class="ch7">Ch 7 · Empirical CDF</span><span class="ch8">Ch 8 · Bootstrap</span><span class="ch9">Ch 9 · Parametric inference</span></div>' +
+      '<div class="map-key"><span class="ch1">Ch 1 · Probability</span><span class="ch2">Ch 2 · Random variables</span><span class="ch3">Ch 3 · Expectation</span><span class="ch4">Ch 4 · Inequalities</span><span class="ch5">Ch 5 · Convergence</span><span class="ch6">Ch 6 · Estimation</span><span class="ch7">Ch 7 · Empirical CDF</span><span class="ch8">Ch 8 · Bootstrap</span><span class="ch9">Ch 9 · Parametric inference</span><span class="ch10">Ch 10 · Hypothesis testing</span></div>' +
       '<div class="card map-wrap"><svg class="map" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + edges + nodes + '</svg></div></div>';
   }
   document.addEventListener('mouseover', (e) => {
@@ -348,8 +348,8 @@ window.App = (function () {
 
   function pageExams() {
     const s = Store.me();
-    let h = '<div class="page wide"><h1>Exams</h1><p class="lead">The real 2025 Midterm 2 paper, the real Midterm 1 papers from 2025 and 2026, three original mocks for Midterm 2 (Ch.5–9), and four Midterm 1 mocks (Ch.1–4). All use the same format: 3 exercises (40 + 30 + 30 points, in some order), 80 minutes, cheat sheets allowed.</p>' +
-      '<div class="card tip">How to use these: for Midterm 2, start with the <b>real 2025 Midterm 2 in exam mode</b>, on paper, with your cheat sheets: it is the closest thing to Wednesday\'s paper (copulas via empirical CDFs, MLE + Fisher information + delta method, MoM vs MLE). Then do the <b>Midterm 2 mocks</b>. The <b>2026 Midterm 1</b> shows this year\'s style: one long applied problem, a joint-density problem, and an MGF + inequality problem. Then grade yourself honestly against the solutions. Use <b>practice mode</b> (hints and per-part solutions) for the mocks you are not ready to time yet.</div>' +
+    let h = '<div class="page wide"><h1>Exams</h1><p class="lead">Two original mocks for the final (Ch.1–10, 3 hours), the real Midterm 2 papers from 2025 and 2026, the real Midterm 1 papers from 2025 and 2026, five Midterm 2 mocks (Ch.5–9) and four Midterm 1 mocks (Ch.1–4). The midterms all use the same format: 3 exercises (40 + 30 + 30 points, in some order), 80 minutes, cheat sheets allowed.</p>' +
+      '<div class="card tip">How to use these for the final: first redo the <b>real 2026 Midterm 2</b> in practice mode (the closest model of this instructor\'s current style), then the <b>2025 Midterm 2</b> timed. Do the two <b>final mocks</b> in exam mode, on paper, with your three sheets, in the last days. The Midterm 2 mocks are extra Ch.5–9 practice; the Midterm 1 papers and mocks refresh Ch.1–4. Grade yourself honestly against the solutions, and use <b>practice mode</b> (hints and per-part solutions) for papers you are not ready to time.</div>' +
       (s.examRun ? '<div class="card warnbox">⏱ You have an exam running: <a href="#/exams/' + s.examRun.id + '/run">return to it →</a></div>' : '') +
       '<div class="topic-grid">';
     const card = (ex) => {

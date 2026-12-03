@@ -42,6 +42,6 @@ WARN('Avoid these', R`<ul>
 <li>"Uncorrelated ⇒ independent". False in general (true only for multivariate normal).</li>
 <li>Applying Markov to a variable that can be negative, or whose mean doesn't exist.</li>
 </ul>`),
-H('Your cheat sheets (Midterm 2: two double-sided A4)'),
-R`The **Cheat sheet** page in this app is laid out on five A4 sides: three for Chapters 5–9 and two for Chapters 1–4. Midterm 2 allows two double-sided sheets (four sides), so copy the three Midterm 2 sides and condense the Ch.1–4 tools you still need onto the fourth. Use it as a model, but **write your own by hand**: photocopies are not allowed, and writing it is great revision. Prioritize what you can't re-derive quickly: the distribution table (with MGFs, means and variances), the Gamma/Beta/Gaussian integrals, the max/min formulas, the change-of-variables formula, the iterated expectation/variance rules, and all of Chapter 4's inequalities with their conditions.`,
+H('Your cheat sheets (final: three double-sided A4)'),
+R`The **Cheat sheet** page in this app is laid out on seven A4 sides: four for Chapters 5–9, one for Chapter 10 and two for Chapters 1–4. The final allows three double-sided sheets (six sides), so copy sides 1–5 and condense the Ch.1–4 tools onto the sixth. Use it as a model, but **write your own by hand**: photocopies are not allowed, and writing it is great revision. Prioritize what you can't re-derive quickly: the distribution table (with MGFs, means and variances), the Gamma/Beta/Gaussian integrals, the max/min formulas, the change-of-variables formula, the iterated expectation/variance rules, and all of Chapter 4's inequalities with their conditions.`,
 ] });
