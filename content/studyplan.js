@@ -1,5 +1,5 @@
 STUDYPLAN({
-  intro: R`The **final exam is Sun Dec 13 at 16:00**. It is worth 40% and is cumulative: Chapters 1–10 and Homeworks 1–11. The syllabus allows **three** handwritten double-sided A4 sheets. Both midterms had the same shape: 80 minutes, 3 exercises (40/30/30) split into 10-point derivations, each step justified by name ("by the LLN", "by the CMT", "by independence"). The final's length has not been announced; the two final mocks assume 3 hours and 5 exercises.
+  intro: R`The **final exam is Sun Dec 13 at 16:00**. It is worth 40% and is cumulative: Chapters 1–10 and Homeworks 1–11. The syllabus allows **three** handwritten double-sided A4 sheets. Both midterms had the same shape: 80 minutes, 3 exercises (40/30/30) split into 10-point derivations, each step justified by name ("by the LLN", "by the CMT", "by independence"). The final's length has not been announced; the five final mocks assume 3 hours and 5 exercises. Final Mocks 3–5 are slightly heavier on the material taught after Midterm 2.
 
 **What to expect.** The 2026 Midterm 2 (Nov 25) used Chapter 5 tools in every exercise (LLN, CLT, CMT, delta method, convergence counterexamples) applied to Chapters 7–9: Poisson + delta method, empirical CDF + bootstrap, and MoM vs MLE with exact bias and MSE for Beta(θ,1). New since then: the end of Chapter 9 (asymptotic normality proof, relative efficiency, Cramér–Rao bound, sufficiency) and **Chapter 10, hypothesis testing**, which has no lecture notes yet. Its pages follow Wasserman Ch.10 and Homework 11. Expect at least one exercise on tests (Wald, likelihood ratio, size and power).
 
@@ -21,18 +21,18 @@ Plan for about 3 focused hours a day. Each topic is "done" when its mastery bar 
     { date: '2026-12-08', label: 'Tue Dec 8', title: 'Likelihood ratio tests + Homework 11 part B',
       note: 'The likelihood ratio test is the "MLE question" of Chapter 10: find the MLE twice (free and under H₀), take the ratio, simplify to a statistic you know. HW11 B is due tomorrow at 08:30: write your own solution, then compare.',
       items: [{ type: 'topic', id: '10.6' }, { type: 'topic', id: '10.7' }, { type: 'hw', id: 'hw11' }] },
-    { date: '2026-12-09', label: 'Wed Dec 9', title: 'Refresh Chapters 1–4',
-      note: 'Submit HW11 by 08:30. Both midterms reused Ch.1–4 tools (Bayes, transformations, MGFs, Chebyshev) inside new questions. Redo the 2026 Midterm 1 in review mode and run the "Random missed" drills for Ch.1–4.',
-      items: [{ type: 'exam', id: 'mid2026', mode: 'review' }, { type: 'drills', text: 'Drills: Ch.1–4 sets, then "Random missed/partly question"' }] },
-    { date: '2026-12-10', label: 'Thu Dec 10', title: 'Refresh Chapters 5–8 + write your sheets',
-      note: 'Redo the 2025 Midterm 2 timed (80 min). Then start copying the cheat sheet by hand: three sheets, six sides.',
-      items: [{ type: 'exam', id: 'mid2y2025', mode: 'run' }, { type: 'link', href: '#/cheatsheet', text: 'Cheat sheet' }] },
-    { date: '2026-12-11', label: 'Fri Dec 11', title: 'Final Mock 1 (timed)',
-      note: 'Do it on paper in exam mode, then grade it with the solutions and redo every lost part.',
-      items: [{ type: 'exam', id: 'final1', mode: 'run' }] },
-    { date: '2026-12-12', label: 'Sat Dec 12', title: 'Final Mock 2 (timed), then retry missed',
-      note: 'Finish the cheat sheets. Then work the "Retry missed" queue and stop early.',
-      items: [{ type: 'exam', id: 'final2', mode: 'run' }, { type: 'link', href: '#/progress', text: 'Progress: retry missed' }] },
+    { date: '2026-12-09', label: 'Wed Dec 9', title: 'Final Mock 3 (timed) + refresh Chapters 1–4',
+      note: 'Submit HW11 by 08:30. Final Mocks 3–5 are slightly heavier on the material taught after Midterm 2 (end of Ch.9 and Ch.10). Do Mock 3 on paper in exam mode, grade it, then run the Ch.1–4 "Random missed" drills.',
+      items: [{ type: 'exam', id: 'final3', mode: 'run' }, { type: 'drills', text: 'Drills: Ch.1–4 sets, then "Random missed/partly question"' }] },
+    { date: '2026-12-10', label: 'Thu Dec 10', title: 'Final Mock 4 (timed) + write your sheets',
+      note: 'Grade it and redo every lost part. Then start copying the cheat sheet by hand: three sheets, six sides.',
+      items: [{ type: 'exam', id: 'final4', mode: 'run' }, { type: 'link', href: '#/cheatsheet', text: 'Cheat sheet' }] },
+    { date: '2026-12-11', label: 'Fri Dec 11', title: 'Final Mock 5 (timed)',
+      note: 'Do it on paper in exam mode, then grade it with the solutions and redo every lost part. If you have time left, do Final Mock 1 in practice mode.',
+      items: [{ type: 'exam', id: 'final5', mode: 'run' }, { type: 'exam', id: 'final1', mode: 'practice' }] },
+    { date: '2026-12-12', label: 'Sat Dec 12', title: 'Final Mock 2 (practice), then retry missed',
+      note: 'Finish the cheat sheets. Work Final Mock 2 in practice mode (hints allowed), then the "Retry missed" queue, and stop early.',
+      items: [{ type: 'exam', id: 'final2', mode: 'practice' }, { type: 'link', href: '#/progress', text: 'Progress: retry missed' }] },
     { date: '2026-12-13', label: 'Sun Dec 13', title: 'Exam day (16:00)',
       note: 'Light morning only: re-read the common mistakes and your three sheets. Bring your KAUST ID, the sheets and a simple calculator. Label every step.',
       items: [{ type: 'link', href: '#/technique', text: 'Re-read: common mistakes' }] },
