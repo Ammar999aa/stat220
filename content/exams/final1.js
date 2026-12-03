@@ -1,4 +1,4 @@
-EXAM({ id: 'final1', title: 'Final Mock 1', summary: 'Original cumulative 3-hour mock final: Gamma–Beta transformation with MGFs and Chebyshev; consistency, delta method, the μ = 0 χ² limit and an exact bootstrap bias for X̄²; MoM, MLE, sufficiency, Fisher information and efficiency for N(θ, θ); a two-sample Poisson Wald test, CI and LRT; exact size, power and Neyman–Pearson for a Pareto tail index.',
+EXAM({ id: 'final1', title: 'Final Mock 1', summary: 'Original cumulative 3-hour mock final: Gamma sums by MGFs, the Beta ratio X/(X+Y) by the 3-step method, Chebyshev; consistency, delta method, the μ = 0 χ² limit and an exact bootstrap bias for X̄²; MoM, MLE, sufficiency, Fisher information and efficiency for N(θ, θ); a two-sample Poisson Wald test, CI and LRT; exact size, power and Neyman–Pearson for a Pareto tail index.',
   minutes: 180, original: true,
   intro: R`Original mock final (STAT 220, Fall 2026). **Assumptions:** the length of the final has not been announced, so this paper assumes **3 hours (180 min)**, with **3 double-sided A4 sheets** of handwritten formulae and a **simple calculator**. It is cumulative over Chapters 1–10 and weighted like the instructor's recent papers: about 15% Chapters 1–4 (used as tools), 25% Chapters 5–8, 35% Chapter 9, 25% Chapter 10. Points: **15 / 25 / 30 / 15 / 15 = 100**, in 5- and 10-point parts. Justify every step and label it the way the instructor does ("by independence", "by the LLN", "by the CMT", "score equation", "by Wilks' theorem", ...).
 
@@ -25,16 +25,30 @@ $$\psi_X(t) = \E(e^{tX}) = \int_0^\infty e^{tx}\,x e^{-x}\dd x = \int_0^\infty x
 $$\psi_V(t) = \E\big(e^{tX}e^{tY}\big) \overset{\indep}{=} \E(e^{tX})\E(e^{tY}) = (1-t)^{-2}(1-t)^{-2} = (1-t)^{-4},\quad t<1.$$
 This is the MGF of $\Gam(4,1)$ (in general $\Gam(\alpha,\beta)$ has $\psi(t) = (1-\beta t)^{-\alpha}$). Since the MGF exists on a neighbourhood of 0, it **determines the distribution**: $V\sim\Gam(4,1)$, with
 $$\E(V) = \alpha\beta = 4,\qquad\var(V) = \alpha\beta^2 = 4.$$` },
-    { k: 'b', pts: 5, topic: '2.10', q: R`Derive the joint density of $(U,V)$. Show that $U$ and $V$ are independent and identify the distribution of $U$.`,
-      h: [R`Invert the map: $x = uv$, $y = (1-u)v$, with $u\in(0,1)$, $v>0$. The Jacobian determinant of $(u,v)\mapsto(x,y)$ is $\left|\begin{smallmatrix}v & u\\ -v & 1-u\end{smallmatrix}\right| = v$.`, R`$f_{U,V}(u,v) = f_X(uv)f_Y((1-u)v)\cdot v$. If it factorizes as $g(u)h(v)$ on a product set, the variables are independent.`],
-      a: [[R`$U\sim$`, { choice: ['Beta(2, 2)', 'Unif(0, 1)', 'Beta(1, 2)', 'Gamma(2, 1)'], v: 0 }], [R`$f_U(u)$ (use u)`, '6*u*(1-u)', { u: [0.01, 0.99] }]],
-      s: R`**Inverse map.** $x = uv$, $y = (1-u)v$, a bijection from $(0,\infty)^2$ onto $(0,1)\times(0,\infty)$. **Jacobian:**
-$$J = \det\begin{pmatrix}\partial x/\partial u & \partial x/\partial v\\ \partial y/\partial u & \partial y/\partial v\end{pmatrix} = \det\begin{pmatrix}v & u\\ -v & 1-u\end{pmatrix} = v(1-u) + uv = v.$$
-**Joint density** (change of variables, then **independence** of $X$ and $Y$):
-$$f_{U,V}(u,v) = f_X(uv)\,f_Y\big((1-u)v\big)\,|J| = uv\,e^{-uv}\cdot(1-u)v\,e^{-(1-u)v}\cdot v = u(1-u)\,v^3e^{-v},$$
-for $u\in(0,1)$, $v>0$. Rewrite with the normalizing constants ($\int_0^1u(1-u)\dd u = 1/6$, $\int_0^\infty v^3e^{-v}\dd v = \Gamma(4) = 6$):
-$$f_{U,V}(u,v) = \underbrace{6u(1-u)}_{f_U(u)}\cdot\underbrace{\frac{v^3e^{-v}}{6}}_{f_V(v)}.$$
-The joint density **factorizes** on the product set $(0,1)\times(0,\infty)$, so $U\indep V$, with $U\sim\Bet(2,2)$ and $V\sim\Gam(4,1)$ (consistent with (a)).` },
+    { k: 'b', pts: 5, topic: '2.10', q: R`Use the 3-step (CDF) method to find the CDF and the density of $U = \dfrac{X}{X+Y}$, and identify its distribution. (Condition on $Y$, as in the lecture example $Z = X/Y$.)`,
+      h: [R`**Step 1.** $U\in(0,1)$. For $u\in(0,1)$, $\frac{X}{X+Y}\le u\iff X(1-u)\le uY\iff X\le kY$ with $k = \frac u{1-u}$.`, R`**Step 2.** Law of total probability, conditioning on $Y = y$: $F_U(u) = \int_0^\infty F_X(ky)f_Y(y)\dd y$, with $F_X(x) = 1 - e^{-x}(1+x)$ (integrate $xe^{-x}$ by parts). Then use $\int_0^\infty y^{a-1}e^{-by}\dd y = \Gamma(a)/b^a$ with $b = 1+k = \frac1{1-u}$.`, R`**Step 3.** You should get $F_U(u) = 3u^2 - 2u^3$; differentiate.`],
+      a: [[R`$F_U(u)$ for $0<u<1$ (use u)`, '3*u^2-2*u^3', { u: [0.01, 0.99] }], [R`$f_U(u)$ (use u)`, '6*u*(1-u)', { u: [0.01, 0.99] }], [R`$U\sim$`, { choice: ['Beta(2, 2)', 'Unif(0, 1)', 'Beta(1, 2)', 'Gamma(2, 1)'], v: 0 }]],
+      s: R`This is the lecture's **3-step method** for $Z = t(X,Y)$ (Chapter 2 notes, "Transformations in the bivariate case"), with the conditioning trick of the $Z = X/Y$ example.
+
+**CDF of $X$.** For $x>0$, integrating by parts,
+$$F_X(x) = \int_0^xse^{-s}\dd s = \big[-se^{-s}\big]_0^x + \int_0^xe^{-s}\dd s = 1 - e^{-x}(1+x).$$
+
+**Step 1: the event.** $X, Y>0$, so $U\in(0,1)$. For $u\in(0,1)$,
+$$\{U\le u\} = \{X\le u(X+Y)\} = \{X(1-u)\le uY\} = \{X\le kY\},\qquad k = \frac u{1-u}>0.$$
+
+**Step 2: the CDF.** By the **law of total probability** (conditioning on $Y = y$) and **independence** of $X$ and $Y$,
+$$F_U(u) = P(X\le kY) = \int_0^\infty P(X\le ky\mid Y = y)f_Y(y)\dd y \overset{\indep}{=} \int_0^\infty F_X(ky)\,ye^{-y}\dd y.$$
+Plug in $F_X$ and write $b = 1 + k = \frac1{1-u}$:
+$$F_U(u) = \int_0^\infty ye^{-y}\dd y - \int_0^\infty ye^{-by}\dd y - k\int_0^\infty y^2e^{-by}\dd y = 1 - \frac1{b^2} - \frac{2k}{b^3},$$
+using the Gamma integral $\int_0^\infty y^{a-1}e^{-by}\dd y = \Gamma(a)/b^a$. Since $1/b = 1-u$ and $k/b = u$:
+$$F_U(u) = 1 - (1-u)^2 - 2u(1-u)^2 = 1 - (1-u)^2(1+2u) = 3u^2 - 2u^3,\qquad0<u<1,$$
+with $F_U(u) = 0$ for $u\le0$ and $1$ for $u\ge1$. (Check: $F_U(0) = 0$, $F_U(1) = 1$, increasing.)
+
+**Step 3: the density.**
+$$f_U(u) = \frac{\dd}{\dd u}F_U(u) = 6u - 6u^2 = 6u(1-u),\qquad0<u<1.$$
+Since $\int_0^1u(1-u)\dd u = B(2,2) = \frac16$, this is the $\Bet(2,2)$ density: $U\sim\Bet(2,2)$. It is symmetric about $\frac12$, as it must be: $X$ and $Y$ have the same distribution, so $U = \frac X{X+Y}$ and $1 - U = \frac Y{X+Y}$ do too.
+
+**Aside (not in this course).** A two-to-two change of variables with a Jacobian shows more: $(U,V)$ has joint density $6u(1-u)\cdot\frac{v^3e^{-v}}6$, so $U$ and $V$ are even **independent**. The lecture notes do not cover the Jacobian method, so you are not expected to use it. The 3-step method above is enough.` },
     { k: 'c', pts: 5, topic: '4.1', q: R`Use Chebyshev's inequality to bound $P(|V - 4|\ge4)$. Then compute this probability exactly and comment.`,
       h: [R`Chebyshev: $P(|V - \mu|\ge k)\le\var(V)/k^2$.`, R`$V>0$, so $|V - 4|\ge4$ means $V\ge8$. For $V\sim\Gam(4,1)$ with integer shape, $P(V>v) = e^{-v}\sum_{j=0}^{3}v^j/j!$ (integrate by parts, or: the number of Poisson events in $[0,v]$ is less than 4).`],
       a: [['Chebyshev bound', '1/4'], ['exact probability', '379/3*exp(-8)']],
