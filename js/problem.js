@@ -89,7 +89,7 @@ window.Problem = (function () {
     }).join('');
     return '<div class="ans-area">' + parts +
       '<div class="ans-foot"><button type="button" class="btn primary" data-act="check">Check answer</button>' +
-      '<details class="fmt-help"><summary>Answer format</summary><div>Type plain math: <code>3/8</code>, <code>0.375</code>, <code>e^3</code>, <code>sqrt(2)/pi</code>, <code>1 - exp(-2)</code>, <code>2*(1-x)</code>, <code>x^2/4</code>. Greek is fine (β or <code>beta</code>, λ or <code>lambda</code>). Decimals need ≥ 3 significant figures.</div></details>' +
+      '<details class="fmt-help"><summary>Answer format</summary><div>Type plain math: <code>3/8</code>, <code>0.375</code>, <code>e^3</code>, <code>sqrt(2)/pi</code>, <code>1 - exp(-2)</code>, <code>2*(1-x)</code>, <code>x^2/4</code>. Greek is fine (β or <code>beta</code>, λ or <code>lambda</code>). Decimals need ≥ 3 significant figures. Normal CDF: <code>Phi(1.96)</code> (or <code>pnorm(x)</code>, <code>pnorm(x, mu, sd)</code>), e.g. a p-value <code>2*(1 - Phi(2.39))</code>; quantile: <code>qnorm(0.975)</code> = 1.96.</div></details>' +
       '<span class="ans-feedback"></span></div></div>';
   }
 
