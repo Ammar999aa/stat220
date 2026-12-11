@@ -361,7 +361,7 @@ window.App = (function () {
     h += C.exams.filter((ex) => !ex.quiz).map(card).join('') + '</div>';
     const quizzes = C.exams.filter((ex) => ex.quiz);
     if (quizzes.length) {
-      h += '<h2>Chapter quizzes</h2><p class="muted">Short mixed quizzes on one chapter, with new questions (not from the homework, drills or mocks). Use them after finishing that chapter\'s drills.</p>' +
+      h += '<h2>Chapter quizzes</h2><p class="muted">Short 45-minute quizzes with new questions (not from the homework, drills or mocks). The method-of-moments, maximum-likelihood and empirical-CDF quizzes are written like exam questions and go from easy to exam level.</p>' +
         '<div class="topic-grid">' + quizzes.map(card).join('') + '</div>';
     }
     return h + '</div>';
