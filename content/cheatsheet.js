@@ -150,8 +150,9 @@ R`<h3>Ch.10 (I) How every test works</h3>
 R`<div class="wide"><h3>Ch.10 (II) Which test?</h3>
 <table>
 <tr><th>Situation</th><th>Test, statistic</th><th>Under $H_0$</th></tr>
-<tr><td>mean, σ known or $n$ large</td><td>z / Wald $\frac{\bar X-\mu_0}{\sigma/\sqrt n}$</td><td>$N(0,1)$</td></tr>
-<tr><td>mean, normal data, σ unknown</td><td>t $\frac{\bar X-\mu_0}{S/\sqrt n}$</td><td>$t_{n-1}$ exact</td></tr>
+<tr><td>mean; <b>σ given</b> as a number in the question (e.g. $N(\mu,4)$, "σ = 2")</td><td>z: $\frac{\bar X-\mu_0}{\sigma/\sqrt n}$ (the given σ)</td><td>$N(0,1)$</td></tr>
+<tr><td>mean; <b>σ not given</b>, only data / $s$; normal data</td><td>t: $\frac{\bar X-\mu_0}{S/\sqrt n}$, $S$ = sample sd from the data</td><td>$t_{n-1}$ exact</td></tr>
+<tr><td>mean; σ not given but $n$ large</td><td>Wald: same as t, $S$ for σ</td><td>$\approx N(0,1)$ ($t\approx z$)</td></tr>
 <tr><td>before/after pairs</td><td>paired t on $X_i-Y_i$</td><td>$t_{n-1}$</td></tr>
 <tr><td>two groups' means / proportions</td><td>Wald (two-sample se) or pooled t</td><td>$N(0,1)$ / $t_{m+n-2}$</td></tr>
 <tr><td>one parameter, model given, MLE</td><td>Wald $\frac{\hat\theta-\theta_0}{\widehat{\text{se}}}$ or LRT λ</td><td>$N(0,1)$ / $\chi^2_1$</td></tr>
@@ -161,7 +162,8 @@ R`<div class="wide"><h3>Ch.10 (II) Which test?</h3>
 <tr><td>variance of normal data</td><td>$\frac{(n-1)S^2}{\sigma_0^2}$</td><td>$\chi^2_{n-1}$</td></tr>
 <tr><td>two samples, no model</td><td>permutation</td><td>exact by relabelling</td></tr>
 <tr><td>simple vs simple, "most powerful"</td><td>Neyman–Pearson $\frac{L(\theta_1)}{L(\theta_0)}>k$</td><td>exact law of the stat.</td></tr>
-</table></div>
+</table>
+<div class="k"><b>z or t?</b> μ is always unknown (it is what you test; $\mu_0$ is the value $H_0$ claims). The question is <b>σ</b>, the true sd: if the question hands it to you, plug it in ⇒ z. If you must estimate it from the data ($S$, "sample sd", $s=1.5$) ⇒ t with $n-1$ df: $S$ is random too, so the tails are fatter than $N(0,1)$. Large $n$: $S\approx\sigma$, so t ≈ z.</div></div>
 <h3>Likelihood ratio test (LRT)</h3>
 <div class="k box-mini">$\lambda=2\log\frac{\sup_{\Theta}L}{\sup_{\Theta_0}L}=2\big[\ell(\hat\theta)-\ell(\hat\theta_0)\big]\ge0$ ($\hat\theta$ = MLE, $\hat\theta_0$ = MLE under $H_0$; simple $H_0$: $\hat\theta_0=\theta_0$). Big λ = $H_1$ fits much better ⇒ reject. <b>Steps</b>: (1) $\ell(\theta)$; (2) $\hat\theta$; (3) $\hat\theta_0$; (4) plug in, simplify; (5a) <b>Wilks</b>: $\lambda\approx\chi^2_r$, $r=\dim\Theta-\dim\Theta_0$ = number of parameters $H_0$ fixes; reject $\lambda>\chi^2_{r,\alpha}$ (1 param, 5%: 3.84); $p=P(\chi^2_r>\lambda)$. (5b) <b>Exact</b>: show λ is a monotone (or U-shaped) function of a statistic with a known law and use that law. Equivalent form: $\Lambda=\frac{\sup_{\Theta_0}L}{\sup_\Theta L}\in[0,1]$, reject $\Lambda$ small, $\lambda=-2\log\Lambda$.</div>
 <table>
