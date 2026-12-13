@@ -1,5 +1,5 @@
 CHEATSHEET({
-  intro: R`Seven A4 sides in the instructor's notation. Sides 1–4: **Chapters 5–9** (convergence, estimation, empirical CDF and plug-in, bootstrap, method of moments, maximum likelihood, and the end of Chapter 9: Cramér–Rao, sufficiency, efficiency, with the 2026 Midterm 2 templates). Side 5: **Chapter 10, hypothesis testing**. Sides 6–7: the Midterm 1 sheet for **Chapters 1–4**. The final allows **three** double-sided A4 sheets (six sides): copy sides 1–5 and condense sides 6–7 onto one side, keeping what you can't re-derive quickly (the distribution table with means, variances and MGFs, Bayes, the transformation formulas, Markov/Chebyshev/Hoeffding). The sheets must be **handwritten (no photocopies)**, so copy them **by hand**: writing them is half the revision. Press **Print** for a paper copy to learn from.`,
+  intro: R`Seven A4 sides in the instructor's notation. Sides 1–4: **Chapters 5–9** (convergence, estimation, empirical CDF and plug-in, bootstrap, method of moments, maximum likelihood, and the end of Chapter 9: Cramér–Rao, sufficiency, efficiency, with the 2026 Midterm 2 templates). Side 5: **Chapter 10, hypothesis testing**. Sides 6–7: the Midterm 1 sheet for **Chapters 1–4**. Side 8: **derived distributions**, a catalog of distributions built from other distributions (sums like Unif + Unif, products and quotients, max/min, mixtures), with the CDF/conditioning method that derives each one. Every entry was checked by simulation. The final allows **three** double-sided A4 sheets (six sides): copy sides 1–5 and condense sides 6–7 onto one side, keeping what you can't re-derive quickly (the distribution table with means, variances and MGFs, Bayes, the transformation formulas, Markov/Chebyshev/Hoeffding). The sheets must be **handwritten (no photocopies)**, so copy them **by hand**: writing them is half the revision. Press **Print** for a paper copy to learn from.`,
   pages: [
 R`<h3>Ch.5 Modes of convergence</h3>
 <div class="k"><b>In probability</b> $X_n\xrightarrow{P}X$: $\forall\varepsilon>0$, $P(|X_n-X|>\varepsilon)\to0$.</div>
@@ -187,5 +187,63 @@ R`<h3>Ch.3 Expectation</h3>
 <h3>Exam checklist</h3>
 <div class="k box-mini"><b>Find $c$</b>: $f\ge0\Rightarrow c>0$; draw support; integrate with explicit limits. <b>Marginal</b>: limits for fixed $x$; state support. <b>Indep?</b> $f_Xf_Y\ne f$ at a point, or non-product support. <b>Transform</b>: start from CDF; flip inequality for negative divisors; differentiate; support. <b>$E$</b>: say "lazy statistician"; check existence. <b>MGF</b>: domain of $t$; justify indep/ident.; "by uniqueness". <b>Bounds</b>: check $X\ge0$, finite moments.</div>
 <div class="k"><b>Pitfalls</b>: triangle supports; Cauchy mean ≠ 0; $\var(X-Y)$ adds; Exp(β) has mean β (scale); Geom starts at 1; $|s'(y)|$; $<$ vs $\le$ for discrete; uncorrelated ⇏ indep.</div>`,
+R`<h3>Derived distributions: the methods (CDF method / conditioning, as in the Ch.2 notes)</h3>
+<div class="k box-mini"><b>Always</b>: (1) support of $Z$; (2) $F_Z(z)=P(t(X,Y)\le z)$ as a region; (3) integrate or condition; (4) differentiate; (5) check $\int f_Z=1$. <b>Uniforms</b>: probability = <b>area</b> of $\{t(x,y)\le z\}$ in the square (draw it, split at the kinks). <b>Indep. sums</b>: MGFs multiply, then match the table (uniqueness).</div>
+<div class="k"><b>Sum</b> $Z=X+Y$ (indep.): $F_Z(z)=\int F_X(z-y)f_Y(y)\dd y$ ⇒ $f_Z(z)=\int f_X(z-y)f_Y(y)\dd y$; limits where <b>both</b> densities $>0$ (e.g. $\max(0,z-1)<y<\min(1,z)$ for uniforms). Discrete: $P(Z=k)=\sum_jP(X=j)P(Y=k-j)$. <b>Difference</b>: $f_{X-Y}(z)=\int f_X(z+y)f_Y(y)\dd y$.</div>
+<div class="k"><b>Product</b> $Z=XY$, $Y>0$: $F_Z(z)=\int F_X(\frac zy)f_Y(y)\dd y$, $f_Z(z)=\int\frac1yf_X(\frac zy)f_Y(y)\dd y$. <b>Ratio</b> $Z=X/Y$, $Y>0$: $F_Z(z)=\int F_X(zy)f_Y(y)\dd y$, $f_Z(z)=\int y\,f_X(zy)f_Y(y)\dd y$. $Y$ of both signs: split, on $Y<0$ the inequality <b>flips</b>: $P(X\ge zY)$. Positive r.v.s: $P(\frac XY\le w)=P(X\le wY)=E\,F_X(wY)$.</div>
+<div class="k"><b>Max/min</b> (indep., not nec. identical): $P(\max\le z)=\prod F_i(z)$, $P(\min>z)=\prod(1-F_i(z))$. iid: $F^n$, $(1-F)^n$.</div>
+<h3>One variable</h3>
+<table>
+<tr><th>From</th><th>$Y=$</th><th>Result</th></tr>
+<tr><td>any continuous $F$</td><td>$F(X)$; $F^{-1}(U)$</td><td>$\Unif(0,1)$; $\sim F$ (simulation)</td></tr>
+<tr><td>$U\sim\Unif(0,1)$</td><td>$-\beta\log U$</td><td>$\Exp(\beta)$ (also $-\beta\log(1-U)$)</td></tr>
+<tr><td>$U$</td><td>$1/U$; $U^n$</td><td>Pareto(1): $P(Y>y)=\frac1y$, $y>1$; $F=y^{1/n}$, $f=\frac1ny^{\frac1n-1}$</td></tr>
+<tr><td>$U$</td><td>$a+(b-a)U$; $1-U$</td><td>$\Unif(a,b)$; $\Unif(0,1)$</td></tr>
+<tr><td>$X\sim\Exp(\beta)$</td><td>$cX$; $e^{-X/\beta}$</td><td>$\Exp(c\beta)$; $\Unif(0,1)$</td></tr>
+<tr><td>$X\sim\Exp(\beta)$</td><td>$\lfloor X\rfloor+1$</td><td>$\Geom(p)$, $p=1-e^{-1/\beta}$</td></tr>
+<tr><td>$X\sim\Exp(1)$</td><td>$\sqrt{2X}$</td><td>Rayleigh: $P(Y>y)=e^{-y^2/2}$, $f=ye^{-y^2/2}$</td></tr>
+<tr><td>$X\sim\Gam(\alpha,\beta)$</td><td>$cX$</td><td>$\Gam(\alpha,c\beta)$; $\frac2\beta X\sim\chi^2_{2\alpha}$</td></tr>
+<tr><td>$X\sim N(\mu,\sigma^2)$</td><td>$aX+b$; $\frac{X-\mu}\sigma$</td><td>$N(a\mu+b,a^2\sigma^2)$; $N(0,1)$</td></tr>
+<tr><td>$Z\sim N(0,1)$</td><td>$Z^2$; $|Z|$</td><td>$\chi^2_1=\Gam(\frac12,2)$; $f=2\phi(z)$, $z>0$, $E|Z|=\sqrt{2/\pi}$</td></tr>
+<tr><td>$X\sim N(\mu,\sigma^2)$</td><td>$e^X$</td><td>lognormal, $E=e^{\mu+\sigma^2/2}$, $f=\frac{\phi((\log y-\mu)/\sigma)}{\sigma y}$</td></tr>
+<tr><td>Pareto$(\alpha)$</td><td>$\log X$</td><td>$\Exp(\frac1\alpha)$ since $P(\log X>t)=e^{-\alpha t}$</td></tr>
+<tr><td>Cauchy; $\Bet(a,b)$</td><td>$1/X$; $1-X$</td><td>Cauchy; $\Bet(b,a)$</td></tr>
+</table>
+<h3>Sums and differences (independent)</h3>
+<table>
+<tr><th>$X,Y$</th><th>Result</th></tr>
+<tr><td>$U_1+U_2$, $\Unif(0,1)$</td><td>tent: $f=z$ on $[0,1]$, $2-z$ on $[1,2]$; $F=\frac{z^2}2$, $1-\frac{(2-z)^2}2$</td></tr>
+<tr><td>$U_1-U_2$; $|U_1-U_2|$</td><td>$f=1-|z|$ on $(-1,1)$; $f=2(1-z)$ on $(0,1)$, $F=1-(1-z)^2$</td></tr>
+<tr><td>$\Unif(0,a)+\Unif(0,b)$, $a\le b$</td><td>trapezoid: $\frac z{ab}$ on $[0,a]$, $\frac1b$ on $[a,b]$, $\frac{a+b-z}{ab}$ on $[b,a+b]$</td></tr>
+<tr><td>$U_1+U_2+U_3$</td><td>$\frac{z^2}2$ on $[0,1]$, $\frac{-2z^2+6z-3}2$ on $[1,2]$, $\frac{(3-z)^2}2$ on $[2,3]$</td></tr>
+<tr><td>$\Exp(\beta)+\Exp(\beta)$; $n$ of them</td><td>$\Gam(2,\beta)$: $\frac z{\beta^2}e^{-z/\beta}$; $\Gam(n,\beta)$</td></tr>
+<tr><td>$\Exp(\beta_1)+\Exp(\beta_2)$, $\beta_1\ne\beta_2$</td><td>$f=\frac{e^{-z/\beta_1}-e^{-z/\beta_2}}{\beta_1-\beta_2}$, $z>0$</td></tr>
+<tr><td>$\Exp(\beta)-\Exp(\beta)$</td><td>Laplace: $\frac1{2\beta}e^{-|z|/\beta}$ (also $|X-Y|\sim\Exp(\beta)$)</td></tr>
+<tr><td>$\Gam(\alpha_1,\beta)+\Gam(\alpha_2,\beta)$</td><td>$\Gam(\alpha_1+\alpha_2,\beta)$; $\chi^2_p+\chi^2_q=\chi^2_{p+q}$; $Z_1^2+Z_2^2=\chi^2_2=\Exp(2)$</td></tr>
+<tr><td>$N(\mu_1,\sigma_1^2)\pm N(\mu_2,\sigma_2^2)$</td><td>$N(\mu_1\pm\mu_2,\sigma_1^2+\sigma_2^2)$ (variances <b>add</b> for $-$ too)</td></tr>
+<tr><td>Pois$(\lambda)$+Pois$(\mu)$; Bin$(n,p)$+Bin$(m,p)$</td><td>Pois$(\lambda+\mu)$; Bin$(n+m,p)$; $n$ Ber$(p)$: Bin$(n,p)$</td></tr>
+<tr><td>$r$ iid $\Geom(p)$</td><td>neg. binomial: $P(k)=\binom{k-1}{r-1}p^r(1-p)^{k-r}$, $k\ge r$</td></tr>
+<tr><td>Cauchy: $\bar X_n$</td><td>Cauchy again (no LLN)</td></tr>
+</table>
+<h3>Max, min, order</h3>
+<div class="k">$\min_i\Exp(\beta_i)$: $\Exp\big(1/\sum\frac1{\beta_i}\big)$ (rates add); $P(X_1\text{ is the min})=\frac{1/\beta_1}{\sum1/\beta_i}$; two: $P(X<Y)=\frac{\beta_2}{\beta_1+\beta_2}$. iid $\Exp(\beta)$: $\min\sim\Exp(\frac\beta n)$; $\max-\min$ of two $\sim\Exp(\beta)$ (memoryless); $F_{\max}=(1-e^{-z/\beta})^n$. $\Unif(0,1)$: $\max\sim\Bet(n,1)$ ($nz^{n-1}$), $\min\sim\Bet(1,n)$ ($n(1-z)^{n-1}$), $k$-th smallest $\sim\Bet(k,n-k+1)$, $E=\frac k{n+1}$. $\Unif(0,\theta)$: $F_{\max}=(\frac z\theta)^n$. $\min(\Geom(p),\Geom(q))=\Geom(1-(1-p)(1-q))$. Limits: $n\min U_i\xrightarrow{D}\Exp(1)$, $n(1-\max U_i)\xrightarrow{D}\Exp(1)$.</div>
+<h3>Products and quotients</h3>
+<table>
+<tr><th>$X,Y$ indep.</th><th>$Z=$</th><th>Result</th></tr>
+<tr><td>$U_1,U_2$</td><td>$U_1U_2$</td><td>$F=z-z\log z$, $f=-\log z$ on $(0,1)$</td></tr>
+<tr><td>$U_1,U_2$</td><td>$U_1/U_2$</td><td>$f=\frac12$ on $(0,1)$, $\frac1{2z^2}$ for $z\ge1$; $P(Z\le1)=\frac12$</td></tr>
+<tr><td>iid $\Exp(\beta)$</td><td>$X/Y$</td><td>$F=\frac z{1+z}$, $f=\frac1{(1+z)^2}$, $z>0$ (no mean)</td></tr>
+<tr><td>$\Exp(\beta_1),\Exp(\beta_2)$</td><td>$X/Y$</td><td>$F=1-\frac{1}{1+z\beta_2/\beta_1}$ (via $E\,F_X(zY)=1-Ee^{-zY/\beta_1}$)</td></tr>
+<tr><td>iid $\Exp(\beta)$</td><td>$\frac X{X+Y}$</td><td>$\Unif(0,1)$, indep. of $X+Y$. General: $\frac{\Gam(a,\beta)}{\Gam(a,\beta)+\Gam(b,\beta)}\sim\Bet(a,b)$</td></tr>
+<tr><td>iid $N(0,1)$</td><td>$Z_1/Z_2$</td><td>Cauchy $\frac1{\pi(1+z^2)}$ (also $Z_1/|Z_2|$)</td></tr>
+<tr><td>$Z$, $V\sim\chi^2_\nu$</td><td>$\frac Z{\sqrt{V/\nu}}$</td><td>$t_\nu$ (definition); $t_1$ = Cauchy</td></tr>
+<tr><td>$\chi^2_p,\chi^2_q$</td><td>$\frac{V_p/p}{V_q/q}$</td><td>$F_{p,q}$ (definition); $t_\nu^2\sim F_{1,\nu}$</td></tr>
+<tr><td>iid $N(0,1)$</td><td>$\sqrt{Z_1^2+Z_2^2}$</td><td>Rayleigh, $P(R>r)=e^{-r^2/2}$</td></tr>
+</table>
+<h3>Hierarchical (mixtures): condition, then tower</h3>
+<div class="k">$Y|N\sim\Bin(N,p)$, $N\sim$Pois$(\lambda)$ ⇒ $Y\sim$Pois$(\lambda p)$ (thinning). $X|p\sim\Bin(n,p)$, $p\sim\Unif(0,1)$ ⇒ $P(X=k)=\frac1{n+1}$, $k=0..n$. $X|\lambda\sim$Pois$(\lambda)$, $\lambda\sim\Gam(\alpha,\beta)$ ⇒ neg. bin.: $P(k)=\frac{\Gamma(\alpha+k)}{\Gamma(\alpha)k!}\big(\frac\beta{1+\beta}\big)^k\big(\frac1{1+\beta}\big)^\alpha$, $E=\alpha\beta$, $\var=\alpha\beta+\alpha\beta^2$. $X|Y\sim N(Y,\sigma^2)$, $Y\sim N(\mu,\tau^2)$ ⇒ $X\sim N(\mu,\sigma^2+\tau^2)$. Poissons: $X|X{+}Y{=}n\sim\Bin(n,\frac\lambda{\lambda+\mu})$. Moments: $EX=E[E(X|Y)]$, $\var X=E\var(X|Y)+\var E(X|Y)$.</div>
+<h3>Normal samples</h3>
+<div class="k">$X_i\iid N(\mu,\sigma^2)$: $\bar X\sim N(\mu,\frac{\sigma^2}n)$, $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$, $\bar X\indep S^2$, $\frac{\sqrt n(\bar X-\mu)}S\sim t_{n-1}$, $\sum\frac{(X_i-\mu)^2}{\sigma^2}\sim\chi^2_n$. Exp$(\beta)$: $\bar X\sim\Gam(n,\frac\beta n)$, $\frac{2n\bar X}\beta\sim\chi^2_{2n}$.</div>`,
+
   ],
 });
